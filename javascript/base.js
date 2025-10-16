@@ -1,4 +1,4 @@
-import {VectorDB} from './vectordb.js'
+import {VectorDB} from './vectordb.js';
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 class cb
@@ -12,7 +12,7 @@ class cb
     {
         const json = await this.get_sql(question);
         const obj = this.extract_json(json);
-        return toString(obj);
+        return obj;
     }
 
     get_prompt(question, relatedSchema, relatedQuestions)
@@ -94,7 +94,8 @@ ${relatedQuestionsSection}${schemaSection}
     c. Use only the provided schema. Check for and use aliases if available.
     d. For aggregations (\`SUM\`, \`AVG\`, \`COUNT\`), provide a clear alias in snake_case (e.g., \`AS average_extraction\`).
     e. Add \`LIMIT 100\` to broad queries that don't specify a number of results (e.g., \`SELECT * ...\`), but not to aggregations.
-    f. If more information is needed (e.g., to know a specific district name), generate an \`intermediate_sql\` query like \`SELECT DISTINCT District FROM groundwater_data;\`.
+    f. When selecting any column, you MUST provide a meaningful, human-readable alias in snake_case using the \`AS\` keyword (e.g., \`SELECT Stage_pct AS stage_percentage\`). This applies to both regular columns and aggregations.
+    g. If more information is needed (e.g., to know a specific district name), generate an \`intermediate_sql\` query like \`SELECT DISTINCT District FROM groundwater_data;\`.
 3.  **\`chart_type\` Selection**:
     a. Analyze the query you generated and the user's question to select the best chart type.
     b. Your choice must be one of the following strings: \`'single_value'\`, \`'line'\`, \`'bar'\`, \`'pie'\`, \`'table'\`.
