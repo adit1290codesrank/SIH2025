@@ -64,7 +64,7 @@ CREATE TABLE recharge_structures (
 );
 
 --- STEP B: Copy data from CSVs into the new tables ---
---- This command assumes the CSVs are in the same directory ---
+--- Run this from the data/ directory: psql -f schema.sql ---
 
 \copy groundwater_assessment FROM 'groundwater_assessment.csv' WITH (FORMAT CSV, HEADER);
 \copy rainfall_data FROM 'rainfall_data.csv' WITH (FORMAT CSV, HEADER);

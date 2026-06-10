@@ -1,6 +1,6 @@
 // populate-chroma-cloud.js
 // Run this script once to populate your Chroma Cloud collections
-import { VectorDB } from './vectordb.js';
+import { VectorDB } from '../server/vectordb.js';
 
 async function populateChromaCloud() {
     console.log('Starting Chroma Cloud population...');

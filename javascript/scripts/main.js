@@ -1,4 +1,4 @@
-import { cb } from "./base.js";
+import { cb } from "../server/base.js";
 import { performance } from 'perf_hooks';
 
 async function main()
