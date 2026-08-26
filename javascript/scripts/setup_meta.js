@@ -48,6 +48,8 @@ async function setup() {
                 question TEXT,
                 query TEXT
             );
+            ALTER TABLE ingres_schema ENABLE ROW LEVEL SECURITY;
+            ALTER TABLE ingres_sample_questions ENABLE ROW LEVEL SECURITY;
             TRUNCATE TABLE ingres_schema;
             TRUNCATE TABLE ingres_sample_questions;
         `);

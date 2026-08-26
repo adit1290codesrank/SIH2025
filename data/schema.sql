@@ -63,7 +63,15 @@ CREATE TABLE recharge_structures (
     Status TEXT
 );
 
---- STEP B: Copy data from CSVs into the new tables ---
+--- STEP B: Enable Row Level Security ---
+ALTER TABLE groundwater_assessment ENABLE ROW LEVEL SECURITY;
+ALTER TABLE rainfall_data ENABLE ROW LEVEL SECURITY;
+ALTER TABLE well_monitoring ENABLE ROW LEVEL SECURITY;
+ALTER TABLE extraction_sources ENABLE ROW LEVEL SECURITY;
+ALTER TABLE policy_zones ENABLE ROW LEVEL SECURITY;
+ALTER TABLE recharge_structures ENABLE ROW LEVEL SECURITY;
+
+--- STEP C: Copy data from CSVs into the new tables ---
 --- Run this from the data/ directory: psql -f schema.sql ---
 
 \copy groundwater_assessment FROM 'groundwater_assessment.csv' WITH (FORMAT CSV, HEADER);
